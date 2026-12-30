@@ -28,7 +28,7 @@ Aplikasi web CRUD data **Employee** berbasis **Laravel Lumen 10** yang mengonsum
 
 1. **Clone repository**
    ```bash
-   git clone https://github.com/<username>/lumen-crud-api.git
+   git clone https://github.com/ridhoputrr/lumen-crud-api.git
    cd lumen-crud-api
    ```
 
