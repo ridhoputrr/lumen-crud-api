@@ -1,26 +1,77 @@
-# Lumen PHP Framework
+# Lumen REST API CRUD (`lumen-crud-api`)
 
-[![Build Status](https://travis-ci.org/laravel/lumen-framework.svg)](https://travis-ci.org/laravel/lumen-framework)
-[![Total Downloads](https://img.shields.io/packagist/dt/laravel/lumen-framework)](https://packagist.org/packages/laravel/lumen-framework)
-[![Latest Stable Version](https://img.shields.io/packagist/v/laravel/lumen-framework)](https://packagist.org/packages/laravel/lumen-framework)
-[![License](https://img.shields.io/packagist/l/laravel/lumen)](https://packagist.org/packages/laravel/lumen-framework)
+Aplikasi web CRUD data **Employee** berbasis **Laravel Lumen 10** yang mengonsumsi REST API eksternal (`dummy.restapiexample.com`) dengan mekanisme *fallback* otomatis ke `jsonplaceholder.typicode.com` serta cache lokal (`storage/app/employees_fallback.json`) agar fitur Create, Read, Update, dan Delete tetap dapat diuji saat API utama terkena *rate limit* (429) atau sedang tidak dapat diakses.
 
-Laravel Lumen is a stunningly fast PHP micro-framework for building web applications with expressive, elegant syntax. We believe development must be an enjoyable, creative experience to be truly fulfilling. Lumen attempts to take the pain out of development by easing common tasks used in the majority of web projects, such as routing, database abstraction, queueing, and caching.
+## Identitas
+- **Nama:** Ridho Putra Nasrulah
+- **NIM:** D112411020
+- **Kelas:** IF-5A
+- **Program Studi:** Teknik Informatika – Politeknik TEDC Bandung
+- **Mata Kuliah:** Interoperabilitas
 
-> **Note:** In the years since releasing Lumen, PHP has made a variety of wonderful performance improvements. For this reason, along with the availability of [Laravel Octane](https://laravel.com/docs/octane), we no longer recommend that you begin new projects with Lumen. Instead, we recommend always beginning new projects with [Laravel](https://laravel.com).
+## Fitur Utama
+1. **Autentikasi Login** — Halaman login (`/login`) dengan proteksi middleware `auth.simple` menggunakan signed cookie (`HttpOnly`).
+2. **List Data** — Tabel daftar employee (`/employees`) yang terurut berdasarkan ID, lengkap dengan indikator sumber data.
+3. **Tambah Data** — Tombol **Tambah Data** (`/employees/create`) dengan form input dan tombol submit.
+4. **Detail Data** — Halaman detail (`/employees/{id}`) saat mengklik tombol **View**.
+5. **Edit Data** — Form edit (`/employees/{id}/edit`) yang menampilkan data sebelumnya beserta tombol **Save Edit**.
+6. **Hapus Data** — Aksi **Delete** dengan alert konfirmasi (`confirm`) sebelum data dihapus.
+7. **Tampilan Minimalis Modern** — Menggunakan Bootstrap 5.3.3 dan tipografi yang bersih.
 
-## Official Documentation
+## Tech Stack
+- PHP 8.2+
+- Laravel Lumen 10
+- GuzzleHTTP (`guzzlehttp/guzzle`)
+- Bootstrap 5.3.3 (CDN)
 
-Documentation for the framework can be found on the [Lumen website](https://lumen.laravel.com/docs).
+## Cara Menjalankan Proyek
 
-## Contributing
+1. **Clone repository**
+   ```bash
+   git clone https://github.com/<username>/lumen-crud-api.git
+   cd lumen-crud-api
+   ```
 
-Thank you for considering contributing to Lumen! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+2. **Install dependencies**
+   ```bash
+   composer install
+   ```
 
-## Security Vulnerabilities
+3. **Salin file environment**
+   ```bash
+   cp .env.example .env
+   ```
+   Pastikan konfigurasi berikut ada di dalam `.env`:
+   ```env
+   EXTERNAL_API_BASE=https://dummy.restapiexample.com/api/v1
+   EXTERNAL_API_FALLBACK=https://jsonplaceholder.typicode.com
+   APP_AUTH_USER=admin
+   APP_AUTH_PASS=123456
+   APP_AUTH_KEY=lumen-crud-secret-key
+   ```
 
-If you discover a security vulnerability within Lumen, please send an e-mail to Taylor Otwell at taylor@laravel.com. All security vulnerabilities will be promptly addressed.
+4. **Jalankan server lokal**
+   ```bash
+   php -S localhost:8000 -t public
+   ```
 
-## License
+5. **Akses di browser**
+   Buka `http://localhost:8000/login`
 
-The Lumen framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+## Akun Demo
+- **Username:** `admin`
+- **Password:** `123456`
+
+## Daftar Endpoint / Route
+| Method | Endpoint | Deskripsi |
+| :--- | :--- | :--- |
+| `GET` | `/login` | Menampilkan form login |
+| `POST` | `/login` | Memproses autentikasi login |
+| `POST` | `/logout` | Menghapus sesi cookie & logout |
+| `GET` | `/employees` | Menampilkan list data employee |
+| `GET` | `/employees/create` | Menampilkan form tambah data |
+| `POST` | `/employees` | Menyimpan data employee baru |
+| `GET` | `/employees/{id}` | Menampilkan detail employee |
+| `GET` | `/employees/{id}/edit` | Menampilkan form edit employee |
+| `PUT` | `/employees/{id}` | Menyimpan perubahan data employee |
+| `DELETE` | `/employees/{id}` | Menghapus data employee |
